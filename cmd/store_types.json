@@ -2220,6 +2220,62 @@
     "CustomAliasAllowed": "Required"
   },
   {
+    "Name": "Azure Web App",
+    "ShortName": "AzureWebApp",
+    "Capability": "AzureWebApp",
+    "LocalStore": false,
+    "ClientMachineDescription": "The Azure Tenant (directory) ID that owns the Web App.",
+    "StorePathDescription": "The resource ID of the target Web App (or deployment slot) that will be managed by the Azure Web App Orchestrator extension.",
+    "SupportedOperations": {
+      "Add": true,
+      "Remove": true,
+      "Enrollment": false,
+      "Discovery": false,
+      "Inventory": true
+    },
+    "Properties": [
+      {
+        "Name": "ServerUsername",
+        "DisplayName": "Server Username",
+        "Type": "Secret",
+        "Description": "The Application ID of the Service Principal used to authenticate with Azure Resource Manager for managing Web App certificates.",
+        "Required": true
+      },
+      {
+        "Name": "ServerPassword",
+        "DisplayName": "Server Password",
+        "Type": "Secret",
+        "Description": "A Client Secret that the extension will use to authenticate with Azure Resource Manager for managing Web App certificates, OR the password that encrypts the private key in ClientCertificate. If Client Cert Auth is used _and_ the Client Certificate's private key is not encrypted, you **must** select 'No Value' for this field.",
+        "Required": false
+      },
+      {
+        "Name": "ClientCertificate",
+        "DisplayName": "Client Certificate",
+        "Type": "Secret",
+        "Description": "The client certificate used to authenticate with Azure Resource Manager for managing Web App certificates. See the [requirements](#client-certificate-or-client-secret) for more information. If Client Certificate Auth is not used, you **must** select 'No Value' for this field.",
+        "Required": false
+      },
+      {
+        "Name": "AzureCloud",
+        "DisplayName": "Azure Global Cloud Authority Host",
+        "Type": "MultipleChoice",
+        "DefaultValue": "public,china,germany,government",
+        "Description": "Specifies the Azure Cloud instance used by the organization.",
+        "Required": false
+      }
+    ],
+    "PasswordOptions": {
+      "EntrySupported": false,
+      "StoreRequired": false,
+      "Style": "Default"
+    },
+    "PrivateKeyAllowed": "Required",
+    "ServerRequired": true,
+    "PowerShell": false,
+    "BlueprintAllowed": false,
+    "CustomAliasAllowed": "Required"
+  },
+  {
     "Name": "BMC Orchestrator Solution",
     "ShortName": "BMC",
     "Capability": "BMC",
